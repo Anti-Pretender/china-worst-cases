@@ -21,7 +21,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fetch HTML as index.html and commit it
         run: |
           curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/cIrKNpWJYi" -o index.html
@@ -35,6 +35,8 @@ jobs:
             git push
           fi
       - uses: actions/configure-pages@v5
+        with:
+          enable: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
